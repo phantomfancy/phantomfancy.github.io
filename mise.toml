@@ -1,0 +1,15 @@
+[tools]
+node = "26"
+biome = "2.6.11"
+
+[tasks.fmt]
+description = "Biome formatter"
+run = "biome format --write ."
+
+[tasks."fmt:check"]
+description = "Biome format check"
+run = "biome format ."
+
+[tasks.lint]
+description = "Biome linter"
+run = "biome lint ."

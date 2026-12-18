@@ -1,0 +1,20 @@
+{
+  "name": "phantomfancy.github.io",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --background",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "format": "mise run fmt",
+    "lint": "mise run lint"
+  },
+  "dependencies": {
+    "astro": "7.5.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@biomejs/biome": "2.6.11",
+    "typescript": "^6.0.3"
+  }
+}

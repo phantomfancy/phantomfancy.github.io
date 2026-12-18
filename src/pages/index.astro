@@ -1,0 +1,47 @@
+---
+import { getCollection } from 'astro:content'
+import { Image } from 'astro:assets'
+import avatar from '../assets/avatar.png'
+import SiteIcons from '../components/SiteIcons.astro'
+
+// 同日文章按 ID 排列，避免首页顺序随文件读取顺序变化。
+const posts = await getCollection('blog')
+posts.sort(
+    (a, b) =>
+        b.data.pubDate.getTime() - a.data.pubDate.getTime() ||
+        a.id.localeCompare(b.id),
+)
+const title = 'phantomfancy 的博客'
+---
+
+<!doctype html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{title}</title>
+        <SiteIcons />
+    </head>
+    <body>
+        <Image src={avatar} alt="" width={96} height={96} loading="eager" />
+        <h1>{title}</h1>
+        <hr>
+        <main>
+            <h2>文章</h2>
+            {posts.length === 0 ? (
+                <p>暂无文章。</p>
+            ) : (
+                <ul>
+                    {posts.map(({ id, data }) => (
+                        <li>
+                            <time>
+                                {data.pubDate.toISOString().slice(0, 10)}
+                            </time>{' '}
+                            <a href={`/blog/${id}/`}>{data.title}</a>
+                        </li>
+                    ))}
+                </ul>
+            )}
+        </main>
+    </body>
+</html>

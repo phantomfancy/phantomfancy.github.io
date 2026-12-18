@@ -1,0 +1,105 @@
+article {
+    overflow-wrap: anywhere;
+}
+
+article img {
+    max-width: 100%;
+    height: auto;
+}
+
+article table {
+    display: block;
+    overflow-x: auto;
+    overflow-wrap: normal;
+}
+
+pre:has(> code) {
+    --astro-code-background: #f6f8fa;
+    --astro-code-foreground: #1f2328;
+    --astro-code-token-comment: #74747c;
+    --astro-code-token-keyword: #d73948;
+    --astro-code-token-function: #4b69c6;
+    --astro-code-token-string: #198810;
+    --astro-code-token-string-expression: #198810;
+    --astro-code-token-constant: #b60157;
+    --astro-code-token-parameter: #1f2328;
+    --astro-code-token-punctuation: #1f2328;
+    --astro-code-token-link: #4b69c6;
+    margin: 1rem 0;
+    border: 1px solid #d8dee4;
+    border-radius: 5px;
+    background: var(--astro-code-background);
+    color: var(--astro-code-foreground);
+    font:
+        0.9375rem / 1.4 "Cascadia Mono",
+        Consolas,
+        monospace;
+}
+
+pre:has(> code)::before {
+    content: "Text";
+    display: block;
+    padding: 0.25rem 1rem;
+    border-radius: 4px 4px 0 0;
+    background: #eaeef2;
+    color: #0a3069;
+    font-size: 0.8125rem;
+    font-weight: bold;
+}
+
+pre[data-language]:not(
+    [data-language=""],
+    [data-language="plaintext"]
+)::before {
+    content: attr(data-language);
+}
+
+pre > code {
+    display: block;
+    overflow-x: auto;
+    padding: 0.625rem 1rem;
+    font: inherit;
+    tab-size: 4;
+}
+
+.tcolorbox {
+    --box-color: var(--theme-color, #c00000);
+    --accent: color-mix(in srgb, var(--box-color) 88%, black);
+    margin: 1em 0;
+    padding: 0.55em 1em;
+    border-left: 4px solid var(--accent);
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--box-color) 6%, white);
+    color: #1f2328;
+}
+
+.tcolorbox.info {
+    --box-color: #245b91;
+}
+.tcolorbox.conclusion {
+    --box-color: #28734f;
+}
+.tcolorbox.warning {
+    --box-color: #946200;
+}
+.tcolorbox.alert {
+    --box-color: #c00000;
+}
+
+.tcolorbox > header {
+    margin: -0.55em -1em 0.55em;
+    padding: 0.25em 1em;
+    border-radius: 0 4px 0 0;
+    background: var(--accent);
+    color: white;
+    font-family: "Libertinus Sans", "Noto Sans SC", sans-serif;
+    font-weight: bold;
+}
+
+.tcolorbox > :is(p, ul, ol):first-child,
+.tcolorbox > header + :is(p, ul, ol) {
+    margin-top: 0;
+}
+.tcolorbox > :is(p, ul, ol):last-child {
+    margin-bottom: 0;
+}

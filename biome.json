@@ -1,0 +1,26 @@
+{
+    "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
+    "vcs": {
+        "enabled": true,
+        "clientKind": "git",
+        "useIgnoreFile": true
+    },
+    "files": {
+        "includes": [
+            "astro.config.ts",
+            "src/**/*.{astro,ts,css}",
+            "!!src/content"
+        ]
+    },
+    "formatter": {
+        "useEditorconfig": true,
+        "indentStyle": "space"
+    },
+    "html": {
+        "experimentalFullSupportEnabled": true,
+        "formatter": { "enabled": true }
+    },
+    "javascript": {
+        "formatter": { "quoteStyle": "single", "semicolons": "asNeeded" }
+    }
+}

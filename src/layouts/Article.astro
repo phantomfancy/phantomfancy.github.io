@@ -1,0 +1,40 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import SiteIcons from '../components/SiteIcons.astro'
+import '../styles/blocks.css'
+
+// 页面标题和日期来自文章元数据，正文从 Markdown 渲染。
+type Props = CollectionEntry<'blog'>['data']
+const { title, pubDate } = Astro.props
+---
+
+<!doctype html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{title} | phantomfancy 的博客</title>
+        <SiteIcons />
+    </head>
+    <body>
+        <nav><a href="/">首页</a></nav>
+        <main>
+            <article>
+                <h1>{title}</h1>
+                <time>{pubDate.toISOString().slice(0, 10)}</time>
+                <slot />
+                <footer>
+                    <p>© 2026 fancy phantom</p>
+                    <p>
+                        文章使用
+                        <a rel="license"
+                           href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+                            CC BY-NC-SA 4.0
+                        </a>
+                        许可协议。
+                    </p>
+                </footer>
+            </article>
+        </main>
+    </body>
+</html>
