@@ -4,11 +4,10 @@ import { Image } from 'astro:assets'
 import avatar from '../assets/avatar.png'
 import SiteIcons from '../components/SiteIcons.astro'
 
-// 同日文章按 ID 排列，避免首页顺序随文件读取顺序变化。
 const posts = await getCollection('blog')
 posts.sort(
     (a, b) =>
-        b.data.pubDate.getTime() - a.data.pubDate.getTime() ||
+        b.data.date.getTime() - a.data.date.getTime() ||
         a.id.localeCompare(b.id),
 )
 const title = 'phantomfancy 的博客'
@@ -35,7 +34,7 @@ const title = 'phantomfancy 的博客'
                     {posts.map(({ id, data }) => (
                         <li>
                             <time>
-                                {data.pubDate.toISOString().slice(0, 10)}
+                                {data.date.toISOString().slice(0, 10)}
                             </time>{' '}
                             <a href={`/blog/${id}/`}>{data.title}</a>
                         </li>

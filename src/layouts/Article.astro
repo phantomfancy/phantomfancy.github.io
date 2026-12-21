@@ -3,9 +3,8 @@ import type { CollectionEntry } from 'astro:content'
 import SiteIcons from '../components/SiteIcons.astro'
 import '../styles/blocks.css'
 
-// 页面标题和日期来自文章元数据，正文从 Markdown 渲染。
 type Props = CollectionEntry<'blog'>['data']
-const { title, pubDate } = Astro.props
+const { title, date } = Astro.props
 ---
 
 <!doctype html>
@@ -21,9 +20,9 @@ const { title, pubDate } = Astro.props
         <main>
             <article>
                 <h1>{title}</h1>
-                <time>{pubDate.toISOString().slice(0, 10)}</time>
+                <time>{date.toISOString().slice(0, 10)}</time>
                 <slot />
-                <footer>
+                <footer style="text-align: center">
                     <p>© 2026 fancy phantom</p>
                     <p>
                         文章使用
